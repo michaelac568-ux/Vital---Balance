@@ -80,7 +80,8 @@ export default function CartSidebar() {
                     });
                  }}
                  onApprove={(data, actions) => {
-                    return actions.order?.capture().then((details) => {
+                    if (!actions.order) return Promise.resolve();
+                    return actions.order.capture().then((details) => {
                         const name = details.payer?.name?.given_name || "Cliente";
                         alert(`¡Pago completado con éxito, ${name}! Tu pedido está en camino.`);
                         setIsOpen(false);
